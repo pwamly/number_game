@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number Ball Match</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    .ball {
+      display: inline-block;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: lightgray;
+      margin: 10px;
+      cursor: pointer;
+      line-height: 30px;
+    }
+    .ball.selected {
+      background-color: rgb(227, 243, 1);
+    }
+    #numberDisplay {
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+    #result {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="numberDisplay">Number: 1</div>
+  <div id="ballsContainer"></div>
+    <div id="ballsContainer"></div>
+
+  <button onclick="submitAnswer()">Send</button>
+  <div id="result"></div>
+
+ <script>
+  const maxTarget = 5;     // Max target number to show
+  const totalBalls = 10;   // Total balls shown
+  let currentNumber = getRandomNumber();
+
+  function getRandomNumber() {
+    return Math.floor(Math.random() * maxTarget) + 1; // 1 to 5
+  }
+
+  function renderBalls() {
+    const container = document.getElementById("ballsContainer");
+    container.innerHTML = "";
+    for (let i = 0; i < totalBalls; i++) {
+      const ball = document.createElement("div");
+      ball.className = "ball";
+      ball.addEventListener("click", () => {
+        ball.classList.toggle("selected");
+      });
+      container.appendChild(ball);
+    }
+  }
+
+  function submitAnswer() {
+    const selectedBalls = document.querySelectorAll(".ball.selected").length;
+    const resultDiv = document.getElementById("result");
+
+    if (selectedBalls === currentNumber) {
+      resultDiv.textContent = "🎉 Good girl! 🎉";
+      resultDiv.style.color = "green";
+    } else {
+      resultDiv.textContent = "Wrong!";
+      resultDiv.style.color = "red";
+    }
+
+    setTimeout(() => {
+      nextRound();
+    }, 1000);
+  }
+
+  function nextRound() {
+    currentNumber = getRandomNumber();
+    document.getElementById("numberDisplay").textContent = "Number: " + currentNumber;
+    document.getElementById("result").textContent = "";
+    renderBalls();
+  }
+
+  // Initialize the game
+  document.getElementById("numberDisplay").textContent = "Number: " + currentNumber;
+  renderBalls();
+</script>
+
+
+</body>
+</html>
