@@ -30,20 +30,32 @@
       font-weight: bold;
       margin-top: 20px;
     }
+    #displayedno{
+      display: flex;
+      justify-content: center;
+      background: yellow; 
+      gap: 20px;
+      border-radius: 6;
+    }
   </style>
 </head>
 <body>
+  <div id="displayedno">
+    <div id="numberDisplay">Number: 1</div>
+    <button onclick="speekNumb()">🔊</button>
+  </div>
+  
 
-  <div id="numberDisplay">Number: 1</div>
+
   <div id="ballsContainer"></div>
     <div id="ballsContainer"></div>
-
-  <button onclick="submitAnswer()">Send</button>
+  <div id="submit">
+      <button onclick="submitAnswer()">Send</button>
+  </div>
   <div id="result"></div>
-
  <script>
-  const maxTarget = 5;     // Max target number to show
-  const totalBalls = 10;   // Total balls shown
+  const maxTarget = 10;     // Max target number to show
+  const totalBalls = 20;   // Total balls shown
   let currentNumber = getRandomNumber();
 
   function getRandomNumber() {
@@ -57,11 +69,21 @@
       const ball = document.createElement("div");
       ball.className = "ball";
       ball.addEventListener("click", () => {
-        ball.classList.toggle("selected");
+
+      ball.classList.toggle("selected");
+      speakNumber(i+1);
+                
       });
       container.appendChild(ball);
     }
   }
+
+  function speakNumber(nub1) {
+      if (nub1 === "") return;
+
+      let utter = new SpeechSynthesisUtterance(nub1);
+      window.speechSynthesis.speak(utter);
+    }
 
   function submitAnswer() {
     const selectedBalls = document.querySelectorAll(".ball.selected").length;
@@ -69,16 +91,23 @@
 
     if (selectedBalls === currentNumber) {
       resultDiv.textContent = "🎉 Good girl! 🎉";
+      say("Wow!, Goog Job Princess, you are the Best");
       resultDiv.style.color = "green";
     } else {
       resultDiv.textContent = "Wrong!";
+      say("No no no Princess!, That's wrooooooooooooooong answer, Try again");
       resultDiv.style.color = "red";
+      
     }
 
     setTimeout(() => {
       nextRound();
     }, 1000);
   }
+
+  function speekNumb(){
+    speakNumber(currentNumber);
+    }
 
   function nextRound() {
     currentNumber = getRandomNumber();
@@ -90,8 +119,12 @@
   // Initialize the game
   document.getElementById("numberDisplay").textContent = "Number: " + currentNumber;
   renderBalls();
+
+   // Speak custom word (one, two, three...)
+  function say(text) {
+      let utter = new SpeechSynthesisUtterance(text);
+      speechSynthesis.speak(utter);
+    }
 </script>
-
-
 </body>
 </html>
